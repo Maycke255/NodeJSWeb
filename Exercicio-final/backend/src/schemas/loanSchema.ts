@@ -16,7 +16,6 @@ export const createLoanSchema = z.object({
     userId: z.uuid("ID do usuario invalido!"),
 });
 
-export const updateLoanSchema = createLoanSchema.partial();
 
 // GET /api/loans/:id e POST /api/loans/:id/return → valida o req.params ({ id: "..." })
 export const loanIdSchema = z.object({
@@ -25,4 +24,3 @@ export const loanIdSchema = z.object({
 
 // Tipo gerado a partir do schema, sem precisar de interface
 export type CreateLoanInput = z.infer<typeof createLoanSchema>;
-export type UpdateLoanInput = z.infer<typeof updateLoanSchema>;
