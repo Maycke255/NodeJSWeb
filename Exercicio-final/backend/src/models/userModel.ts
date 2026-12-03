@@ -9,7 +9,7 @@ import type { PublicUser } from "../types/apiResponse.js"; // User sem a senha
 // Campos que podem sair da API. Sem esse "select", o Prisma devolve TODAS as colunas,
 // inclusive o hash da senha. O TypeScript não avisa, porque objeto com campo a mais
 // ainda é aceito como PublicUser. Por isso: toda busca de usuário leva select: publicFields.
-const publicFields = { id: true, name: true, email: true, createdAt: true };
+const publicFields = { id: true, name: true, email: true, phone: true, isActive: true, createdAt: true, updatedAt: true };
 
 class UsersModel {
     // GET ALL: devolve todos os usuários (só os campos públicos).

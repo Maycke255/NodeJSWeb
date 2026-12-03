@@ -8,8 +8,8 @@ import UsersController from "../controller/userController.js";           // leit
 import BookControllerADM from "../controller/admin/bookControllerADM.js"; // escrita
 import BookController from "../controller/bookController.js";             // leitura
 
-import LoansController from "../controller/loansController.js";
-import LoansControllerADM from "../controller/admin/loanControllerADM.js";
+import LoansController from "../controller/loansController.js";               // leitura
+import LoansControllerADM from "../controller/admin/loanControllerADM.js";     // escrita
 
 const apiRouter = Router(); // um "mini app" só com rotas, montado depois no server.ts
 
@@ -32,10 +32,11 @@ apiRouter.put("/books/:id",    BookControllerADM.updateBook);    // atualizar
 apiRouter.delete("/books/:id", BookControllerADM.deleteBook); // apagar
 
 //LOANS
-apiRouter.get("/loans",     LoansController.getAllLoans);
-apiRouter.post("/loans",    LoansControllerADM.createNewLoan);
-apiRouter.get("/loans/:id", LoansController.getLoanById);
-apiRouter.put("/loans/:id", LoansControllerADM.returnLoanExist);
+// Aqui o ":id" é o id do EMPRÉSTIMO. Não tem delete: empréstimo é histórico.
+apiRouter.get("/loans",     LoansController.getAllLoans);        // listar todos
+apiRouter.post("/loans",    LoansControllerADM.createNewLoan);   // emprestar (userId e bookId no body)
+apiRouter.get("/loans/:id", LoansController.getLoanById);        // buscar um pelo id
+apiRouter.put("/loans/:id", LoansControllerADM.returnLoanExist); // devolver
 // Rotas fixas (ex: "/loans/overdue") sempre ANTES de "/loans/:id",
 // senão o Express entende "overdue" como um :id.
 

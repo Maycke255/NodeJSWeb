@@ -10,20 +10,31 @@ import { HttpError } from "../../errors/HttpError.js"; // erro com status HTTP (
 class LoansModelADM {
     // CREATE: EMPRESTAR UM LIVRO
     // Recebe userId e bookId separados (e não o tipo do schema): o model não precisa
-    // saber de onde vieram. Hoje o userId vem do body; depois do login, do req.user.
-    // Só o controller muda nessa troca.
+    // saber de onde vieram. O userId é o LEITOR, escolhido pelo funcionário no body.
+    // Depois do login entra mais um parâmetro: o id do funcionário (createdById).
     static async create (userId: string, bookId: string): Promise<Loan> {
         // $transaction: as operações só valem se TODAS derem certo.
         // Qualquer throw aqui dentro desfaz o que já foi feito (rollback).
         // Lá dentro, use sempre "tx" e nunca "prisma", senão a operação fica de fora.
         return prisma.$transaction( async (tx) => {
-            // 1. ♻️ O livro existe?
+            // 1. ♻️ O livro existe? findUnique devolve o registro ou null.
             const book = await tx.book.findUnique({
                 where: {
                     id: bookId
                 }
             });
             if (!book) throw new HttpError(404, "Livro não encontrado!");
+
+            // ♻️ O leitor existe? Mesmo padrão. Sem select, porque o isActive é usado logo abaixo.
+            const user = await tx.user.findUnique({
+                where: {
+                    id: userId
+                }
+            });
+            if (!user) throw new HttpError(404, "Usuario não encontrado");
+            // Leitor desativado não pega livros. Só vale aqui: na devolução não é verificado,
+            // porque um leitor inativo ainda precisa conseguir devolver.
+            if (!user.isActive) throw new HttpError(409, "Leitor inativo, não pode pegar livros!");
 
             // 2. Este usuário já está com este livro?
             // findFirst (e não findUnique) porque userId/bookId não são @unique.
@@ -33,7 +44,7 @@ class LoansModelADM {
                     userId: userId, bookId: bookId, isReturned: false
                 }
             });
-            if (activeLoan) throw new HttpError(409, "Você já esta com um exemplar desse livro!");
+            if (activeLoan) throw new HttpError(409, "Este leitor já esta com um exemplar desse livro!");
 
             // 3. Tem exemplar na estante? Se tiver, já tira um.
             // A condição de estoque fica DENTRO do where: o banco testa e desconta numa
@@ -62,6 +73,7 @@ class LoansModelADM {
     }
 
     // RETURN: DEVOLVER UM LIVRO
+    // Depois do login, também gravará o funcionário que recebeu (returnedById).
     // É o único "update" de um empréstimo: fecha o empréstimo e devolve o exemplar ao estoque.
     static async returnLoan (loanId: string): Promise<Loan> {
         return prisma.$transaction( async (tx) => {

@@ -33,6 +33,8 @@ export type LoanMinAggregateOutputType = {
   returnDate: Date | null
   isReturned: boolean | null
   isLate: boolean | null
+  createdById: string | null
+  returnedById: string | null
 }
 
 export type LoanMaxAggregateOutputType = {
@@ -44,6 +46,8 @@ export type LoanMaxAggregateOutputType = {
   returnDate: Date | null
   isReturned: boolean | null
   isLate: boolean | null
+  createdById: string | null
+  returnedById: string | null
 }
 
 export type LoanCountAggregateOutputType = {
@@ -55,6 +59,8 @@ export type LoanCountAggregateOutputType = {
   returnDate: number
   isReturned: number
   isLate: number
+  createdById: number
+  returnedById: number
   _all: number
 }
 
@@ -68,6 +74,8 @@ export type LoanMinAggregateInputType = {
   returnDate?: true
   isReturned?: true
   isLate?: true
+  createdById?: true
+  returnedById?: true
 }
 
 export type LoanMaxAggregateInputType = {
@@ -79,6 +87,8 @@ export type LoanMaxAggregateInputType = {
   returnDate?: true
   isReturned?: true
   isLate?: true
+  createdById?: true
+  returnedById?: true
 }
 
 export type LoanCountAggregateInputType = {
@@ -90,6 +100,8 @@ export type LoanCountAggregateInputType = {
   returnDate?: true
   isReturned?: true
   isLate?: true
+  createdById?: true
+  returnedById?: true
   _all?: true
 }
 
@@ -174,6 +186,8 @@ export type LoanGroupByOutputType = {
   returnDate: Date | null
   isReturned: boolean
   isLate: boolean
+  createdById: string | null
+  returnedById: string | null
   _count: LoanCountAggregateOutputType | null
   _min: LoanMinAggregateOutputType | null
   _max: LoanMaxAggregateOutputType | null
@@ -206,8 +220,12 @@ export type LoanWhereInput = {
   returnDate?: Prisma.DateTimeNullableFilter<"Loan"> | Date | string | null
   isReturned?: Prisma.BoolFilter<"Loan"> | boolean
   isLate?: Prisma.BoolFilter<"Loan"> | boolean
+  createdById?: Prisma.StringNullableFilter<"Loan"> | string | null
+  returnedById?: Prisma.StringNullableFilter<"Loan"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   book?: Prisma.XOR<Prisma.BookScalarRelationFilter, Prisma.BookWhereInput>
+  createdBy?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
+  returnedBy?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
 }
 
 export type LoanOrderByWithRelationInput = {
@@ -219,8 +237,12 @@ export type LoanOrderByWithRelationInput = {
   returnDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isReturned?: Prisma.SortOrder
   isLate?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  returnedById?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   book?: Prisma.BookOrderByWithRelationInput
+  createdBy?: Prisma.EmployeeOrderByWithRelationInput
+  returnedBy?: Prisma.EmployeeOrderByWithRelationInput
 }
 
 export type LoanWhereUniqueInput = Prisma.AtLeast<{
@@ -235,8 +257,12 @@ export type LoanWhereUniqueInput = Prisma.AtLeast<{
   returnDate?: Prisma.DateTimeNullableFilter<"Loan"> | Date | string | null
   isReturned?: Prisma.BoolFilter<"Loan"> | boolean
   isLate?: Prisma.BoolFilter<"Loan"> | boolean
+  createdById?: Prisma.StringNullableFilter<"Loan"> | string | null
+  returnedById?: Prisma.StringNullableFilter<"Loan"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   book?: Prisma.XOR<Prisma.BookScalarRelationFilter, Prisma.BookWhereInput>
+  createdBy?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
+  returnedBy?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
 }, "id">
 
 export type LoanOrderByWithAggregationInput = {
@@ -248,6 +274,8 @@ export type LoanOrderByWithAggregationInput = {
   returnDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isReturned?: Prisma.SortOrder
   isLate?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  returnedById?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.LoanCountOrderByAggregateInput
   _max?: Prisma.LoanMaxOrderByAggregateInput
   _min?: Prisma.LoanMinOrderByAggregateInput
@@ -265,6 +293,8 @@ export type LoanScalarWhereWithAggregatesInput = {
   returnDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Loan"> | Date | string | null
   isReturned?: Prisma.BoolWithAggregatesFilter<"Loan"> | boolean
   isLate?: Prisma.BoolWithAggregatesFilter<"Loan"> | boolean
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"Loan"> | string | null
+  returnedById?: Prisma.StringNullableWithAggregatesFilter<"Loan"> | string | null
 }
 
 export type LoanCreateInput = {
@@ -276,6 +306,8 @@ export type LoanCreateInput = {
   isLate?: boolean
   user: Prisma.UserCreateNestedOneWithoutLoansInput
   book: Prisma.BookCreateNestedOneWithoutLoansInput
+  createdBy?: Prisma.EmployeeCreateNestedOneWithoutCreatedLoansInput
+  returnedBy?: Prisma.EmployeeCreateNestedOneWithoutReturnedLoansInput
 }
 
 export type LoanUncheckedCreateInput = {
@@ -287,6 +319,8 @@ export type LoanUncheckedCreateInput = {
   returnDate?: Date | string | null
   isReturned?: boolean
   isLate?: boolean
+  createdById?: string | null
+  returnedById?: string | null
 }
 
 export type LoanUpdateInput = {
@@ -298,6 +332,8 @@ export type LoanUpdateInput = {
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
   user?: Prisma.UserUpdateOneRequiredWithoutLoansNestedInput
   book?: Prisma.BookUpdateOneRequiredWithoutLoansNestedInput
+  createdBy?: Prisma.EmployeeUpdateOneWithoutCreatedLoansNestedInput
+  returnedBy?: Prisma.EmployeeUpdateOneWithoutReturnedLoansNestedInput
 }
 
 export type LoanUncheckedUpdateInput = {
@@ -309,6 +345,8 @@ export type LoanUncheckedUpdateInput = {
   returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LoanCreateManyInput = {
@@ -320,6 +358,8 @@ export type LoanCreateManyInput = {
   returnDate?: Date | string | null
   isReturned?: boolean
   isLate?: boolean
+  createdById?: string | null
+  returnedById?: string | null
 }
 
 export type LoanUpdateManyMutationInput = {
@@ -340,6 +380,8 @@ export type LoanUncheckedUpdateManyInput = {
   returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LoanListRelationFilter = {
@@ -361,6 +403,8 @@ export type LoanCountOrderByAggregateInput = {
   returnDate?: Prisma.SortOrder
   isReturned?: Prisma.SortOrder
   isLate?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  returnedById?: Prisma.SortOrder
 }
 
 export type LoanMaxOrderByAggregateInput = {
@@ -372,6 +416,8 @@ export type LoanMaxOrderByAggregateInput = {
   returnDate?: Prisma.SortOrder
   isReturned?: Prisma.SortOrder
   isLate?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  returnedById?: Prisma.SortOrder
 }
 
 export type LoanMinOrderByAggregateInput = {
@@ -383,6 +429,92 @@ export type LoanMinOrderByAggregateInput = {
   returnDate?: Prisma.SortOrder
   isReturned?: Prisma.SortOrder
   isLate?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  returnedById?: Prisma.SortOrder
+}
+
+export type LoanCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutCreatedByInput, Prisma.LoanUncheckedCreateWithoutCreatedByInput> | Prisma.LoanCreateWithoutCreatedByInput[] | Prisma.LoanUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutCreatedByInput | Prisma.LoanCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.LoanCreateManyCreatedByInputEnvelope
+  connect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+}
+
+export type LoanCreateNestedManyWithoutReturnedByInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutReturnedByInput, Prisma.LoanUncheckedCreateWithoutReturnedByInput> | Prisma.LoanCreateWithoutReturnedByInput[] | Prisma.LoanUncheckedCreateWithoutReturnedByInput[]
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutReturnedByInput | Prisma.LoanCreateOrConnectWithoutReturnedByInput[]
+  createMany?: Prisma.LoanCreateManyReturnedByInputEnvelope
+  connect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+}
+
+export type LoanUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutCreatedByInput, Prisma.LoanUncheckedCreateWithoutCreatedByInput> | Prisma.LoanCreateWithoutCreatedByInput[] | Prisma.LoanUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutCreatedByInput | Prisma.LoanCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.LoanCreateManyCreatedByInputEnvelope
+  connect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+}
+
+export type LoanUncheckedCreateNestedManyWithoutReturnedByInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutReturnedByInput, Prisma.LoanUncheckedCreateWithoutReturnedByInput> | Prisma.LoanCreateWithoutReturnedByInput[] | Prisma.LoanUncheckedCreateWithoutReturnedByInput[]
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutReturnedByInput | Prisma.LoanCreateOrConnectWithoutReturnedByInput[]
+  createMany?: Prisma.LoanCreateManyReturnedByInputEnvelope
+  connect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+}
+
+export type LoanUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutCreatedByInput, Prisma.LoanUncheckedCreateWithoutCreatedByInput> | Prisma.LoanCreateWithoutCreatedByInput[] | Prisma.LoanUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutCreatedByInput | Prisma.LoanCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.LoanUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.LoanUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.LoanCreateManyCreatedByInputEnvelope
+  set?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  disconnect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  delete?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  connect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  update?: Prisma.LoanUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.LoanUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.LoanUpdateManyWithWhereWithoutCreatedByInput | Prisma.LoanUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.LoanScalarWhereInput | Prisma.LoanScalarWhereInput[]
+}
+
+export type LoanUpdateManyWithoutReturnedByNestedInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutReturnedByInput, Prisma.LoanUncheckedCreateWithoutReturnedByInput> | Prisma.LoanCreateWithoutReturnedByInput[] | Prisma.LoanUncheckedCreateWithoutReturnedByInput[]
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutReturnedByInput | Prisma.LoanCreateOrConnectWithoutReturnedByInput[]
+  upsert?: Prisma.LoanUpsertWithWhereUniqueWithoutReturnedByInput | Prisma.LoanUpsertWithWhereUniqueWithoutReturnedByInput[]
+  createMany?: Prisma.LoanCreateManyReturnedByInputEnvelope
+  set?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  disconnect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  delete?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  connect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  update?: Prisma.LoanUpdateWithWhereUniqueWithoutReturnedByInput | Prisma.LoanUpdateWithWhereUniqueWithoutReturnedByInput[]
+  updateMany?: Prisma.LoanUpdateManyWithWhereWithoutReturnedByInput | Prisma.LoanUpdateManyWithWhereWithoutReturnedByInput[]
+  deleteMany?: Prisma.LoanScalarWhereInput | Prisma.LoanScalarWhereInput[]
+}
+
+export type LoanUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutCreatedByInput, Prisma.LoanUncheckedCreateWithoutCreatedByInput> | Prisma.LoanCreateWithoutCreatedByInput[] | Prisma.LoanUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutCreatedByInput | Prisma.LoanCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.LoanUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.LoanUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.LoanCreateManyCreatedByInputEnvelope
+  set?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  disconnect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  delete?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  connect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  update?: Prisma.LoanUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.LoanUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.LoanUpdateManyWithWhereWithoutCreatedByInput | Prisma.LoanUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.LoanScalarWhereInput | Prisma.LoanScalarWhereInput[]
+}
+
+export type LoanUncheckedUpdateManyWithoutReturnedByNestedInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutReturnedByInput, Prisma.LoanUncheckedCreateWithoutReturnedByInput> | Prisma.LoanCreateWithoutReturnedByInput[] | Prisma.LoanUncheckedCreateWithoutReturnedByInput[]
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutReturnedByInput | Prisma.LoanCreateOrConnectWithoutReturnedByInput[]
+  upsert?: Prisma.LoanUpsertWithWhereUniqueWithoutReturnedByInput | Prisma.LoanUpsertWithWhereUniqueWithoutReturnedByInput[]
+  createMany?: Prisma.LoanCreateManyReturnedByInputEnvelope
+  set?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  disconnect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  delete?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  connect?: Prisma.LoanWhereUniqueInput | Prisma.LoanWhereUniqueInput[]
+  update?: Prisma.LoanUpdateWithWhereUniqueWithoutReturnedByInput | Prisma.LoanUpdateWithWhereUniqueWithoutReturnedByInput[]
+  updateMany?: Prisma.LoanUpdateManyWithWhereWithoutReturnedByInput | Prisma.LoanUpdateManyWithWhereWithoutReturnedByInput[]
+  deleteMany?: Prisma.LoanScalarWhereInput | Prisma.LoanScalarWhereInput[]
 }
 
 export type LoanCreateNestedManyWithoutUserInput = {
@@ -473,8 +605,120 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type LoanCreateWithoutCreatedByInput = {
+  id?: string
+  createdAt?: Date | string
+  dueDate: Date | string
+  returnDate?: Date | string | null
+  isReturned?: boolean
+  isLate?: boolean
+  user: Prisma.UserCreateNestedOneWithoutLoansInput
+  book: Prisma.BookCreateNestedOneWithoutLoansInput
+  returnedBy?: Prisma.EmployeeCreateNestedOneWithoutReturnedLoansInput
+}
+
+export type LoanUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  userId: string
+  bookId: string
+  createdAt?: Date | string
+  dueDate: Date | string
+  returnDate?: Date | string | null
+  isReturned?: boolean
+  isLate?: boolean
+  returnedById?: string | null
+}
+
+export type LoanCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.LoanWhereUniqueInput
+  create: Prisma.XOR<Prisma.LoanCreateWithoutCreatedByInput, Prisma.LoanUncheckedCreateWithoutCreatedByInput>
+}
+
+export type LoanCreateManyCreatedByInputEnvelope = {
+  data: Prisma.LoanCreateManyCreatedByInput | Prisma.LoanCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type LoanCreateWithoutReturnedByInput = {
+  id?: string
+  createdAt?: Date | string
+  dueDate: Date | string
+  returnDate?: Date | string | null
+  isReturned?: boolean
+  isLate?: boolean
+  user: Prisma.UserCreateNestedOneWithoutLoansInput
+  book: Prisma.BookCreateNestedOneWithoutLoansInput
+  createdBy?: Prisma.EmployeeCreateNestedOneWithoutCreatedLoansInput
+}
+
+export type LoanUncheckedCreateWithoutReturnedByInput = {
+  id?: string
+  userId: string
+  bookId: string
+  createdAt?: Date | string
+  dueDate: Date | string
+  returnDate?: Date | string | null
+  isReturned?: boolean
+  isLate?: boolean
+  createdById?: string | null
+}
+
+export type LoanCreateOrConnectWithoutReturnedByInput = {
+  where: Prisma.LoanWhereUniqueInput
+  create: Prisma.XOR<Prisma.LoanCreateWithoutReturnedByInput, Prisma.LoanUncheckedCreateWithoutReturnedByInput>
+}
+
+export type LoanCreateManyReturnedByInputEnvelope = {
+  data: Prisma.LoanCreateManyReturnedByInput | Prisma.LoanCreateManyReturnedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type LoanUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.LoanWhereUniqueInput
+  update: Prisma.XOR<Prisma.LoanUpdateWithoutCreatedByInput, Prisma.LoanUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.LoanCreateWithoutCreatedByInput, Prisma.LoanUncheckedCreateWithoutCreatedByInput>
+}
+
+export type LoanUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.LoanWhereUniqueInput
+  data: Prisma.XOR<Prisma.LoanUpdateWithoutCreatedByInput, Prisma.LoanUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type LoanUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.LoanScalarWhereInput
+  data: Prisma.XOR<Prisma.LoanUpdateManyMutationInput, Prisma.LoanUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type LoanScalarWhereInput = {
+  AND?: Prisma.LoanScalarWhereInput | Prisma.LoanScalarWhereInput[]
+  OR?: Prisma.LoanScalarWhereInput[]
+  NOT?: Prisma.LoanScalarWhereInput | Prisma.LoanScalarWhereInput[]
+  id?: Prisma.StringFilter<"Loan"> | string
+  userId?: Prisma.StringFilter<"Loan"> | string
+  bookId?: Prisma.StringFilter<"Loan"> | string
+  createdAt?: Prisma.DateTimeFilter<"Loan"> | Date | string
+  dueDate?: Prisma.DateTimeFilter<"Loan"> | Date | string
+  returnDate?: Prisma.DateTimeNullableFilter<"Loan"> | Date | string | null
+  isReturned?: Prisma.BoolFilter<"Loan"> | boolean
+  isLate?: Prisma.BoolFilter<"Loan"> | boolean
+  createdById?: Prisma.StringNullableFilter<"Loan"> | string | null
+  returnedById?: Prisma.StringNullableFilter<"Loan"> | string | null
+}
+
+export type LoanUpsertWithWhereUniqueWithoutReturnedByInput = {
+  where: Prisma.LoanWhereUniqueInput
+  update: Prisma.XOR<Prisma.LoanUpdateWithoutReturnedByInput, Prisma.LoanUncheckedUpdateWithoutReturnedByInput>
+  create: Prisma.XOR<Prisma.LoanCreateWithoutReturnedByInput, Prisma.LoanUncheckedCreateWithoutReturnedByInput>
+}
+
+export type LoanUpdateWithWhereUniqueWithoutReturnedByInput = {
+  where: Prisma.LoanWhereUniqueInput
+  data: Prisma.XOR<Prisma.LoanUpdateWithoutReturnedByInput, Prisma.LoanUncheckedUpdateWithoutReturnedByInput>
+}
+
+export type LoanUpdateManyWithWhereWithoutReturnedByInput = {
+  where: Prisma.LoanScalarWhereInput
+  data: Prisma.XOR<Prisma.LoanUpdateManyMutationInput, Prisma.LoanUncheckedUpdateManyWithoutReturnedByInput>
 }
 
 export type LoanCreateWithoutUserInput = {
@@ -485,6 +729,8 @@ export type LoanCreateWithoutUserInput = {
   isReturned?: boolean
   isLate?: boolean
   book: Prisma.BookCreateNestedOneWithoutLoansInput
+  createdBy?: Prisma.EmployeeCreateNestedOneWithoutCreatedLoansInput
+  returnedBy?: Prisma.EmployeeCreateNestedOneWithoutReturnedLoansInput
 }
 
 export type LoanUncheckedCreateWithoutUserInput = {
@@ -495,6 +741,8 @@ export type LoanUncheckedCreateWithoutUserInput = {
   returnDate?: Date | string | null
   isReturned?: boolean
   isLate?: boolean
+  createdById?: string | null
+  returnedById?: string | null
 }
 
 export type LoanCreateOrConnectWithoutUserInput = {
@@ -523,20 +771,6 @@ export type LoanUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.LoanUpdateManyMutationInput, Prisma.LoanUncheckedUpdateManyWithoutUserInput>
 }
 
-export type LoanScalarWhereInput = {
-  AND?: Prisma.LoanScalarWhereInput | Prisma.LoanScalarWhereInput[]
-  OR?: Prisma.LoanScalarWhereInput[]
-  NOT?: Prisma.LoanScalarWhereInput | Prisma.LoanScalarWhereInput[]
-  id?: Prisma.StringFilter<"Loan"> | string
-  userId?: Prisma.StringFilter<"Loan"> | string
-  bookId?: Prisma.StringFilter<"Loan"> | string
-  createdAt?: Prisma.DateTimeFilter<"Loan"> | Date | string
-  dueDate?: Prisma.DateTimeFilter<"Loan"> | Date | string
-  returnDate?: Prisma.DateTimeNullableFilter<"Loan"> | Date | string | null
-  isReturned?: Prisma.BoolFilter<"Loan"> | boolean
-  isLate?: Prisma.BoolFilter<"Loan"> | boolean
-}
-
 export type LoanCreateWithoutBookInput = {
   id?: string
   createdAt?: Date | string
@@ -545,6 +779,8 @@ export type LoanCreateWithoutBookInput = {
   isReturned?: boolean
   isLate?: boolean
   user: Prisma.UserCreateNestedOneWithoutLoansInput
+  createdBy?: Prisma.EmployeeCreateNestedOneWithoutCreatedLoansInput
+  returnedBy?: Prisma.EmployeeCreateNestedOneWithoutReturnedLoansInput
 }
 
 export type LoanUncheckedCreateWithoutBookInput = {
@@ -555,6 +791,8 @@ export type LoanUncheckedCreateWithoutBookInput = {
   returnDate?: Date | string | null
   isReturned?: boolean
   isLate?: boolean
+  createdById?: string | null
+  returnedById?: string | null
 }
 
 export type LoanCreateOrConnectWithoutBookInput = {
@@ -583,6 +821,102 @@ export type LoanUpdateManyWithWhereWithoutBookInput = {
   data: Prisma.XOR<Prisma.LoanUpdateManyMutationInput, Prisma.LoanUncheckedUpdateManyWithoutBookInput>
 }
 
+export type LoanCreateManyCreatedByInput = {
+  id?: string
+  userId: string
+  bookId: string
+  createdAt?: Date | string
+  dueDate: Date | string
+  returnDate?: Date | string | null
+  isReturned?: boolean
+  isLate?: boolean
+  returnedById?: string | null
+}
+
+export type LoanCreateManyReturnedByInput = {
+  id?: string
+  userId: string
+  bookId: string
+  createdAt?: Date | string
+  dueDate: Date | string
+  returnDate?: Date | string | null
+  isReturned?: boolean
+  isLate?: boolean
+  createdById?: string | null
+}
+
+export type LoanUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  user?: Prisma.UserUpdateOneRequiredWithoutLoansNestedInput
+  book?: Prisma.BookUpdateOneRequiredWithoutLoansNestedInput
+  returnedBy?: Prisma.EmployeeUpdateOneWithoutReturnedLoansNestedInput
+}
+
+export type LoanUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type LoanUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type LoanUpdateWithoutReturnedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  user?: Prisma.UserUpdateOneRequiredWithoutLoansNestedInput
+  book?: Prisma.BookUpdateOneRequiredWithoutLoansNestedInput
+  createdBy?: Prisma.EmployeeUpdateOneWithoutCreatedLoansNestedInput
+}
+
+export type LoanUncheckedUpdateWithoutReturnedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type LoanUncheckedUpdateManyWithoutReturnedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 export type LoanCreateManyUserInput = {
   id?: string
   bookId: string
@@ -591,6 +925,8 @@ export type LoanCreateManyUserInput = {
   returnDate?: Date | string | null
   isReturned?: boolean
   isLate?: boolean
+  createdById?: string | null
+  returnedById?: string | null
 }
 
 export type LoanUpdateWithoutUserInput = {
@@ -601,6 +937,8 @@ export type LoanUpdateWithoutUserInput = {
   isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
   book?: Prisma.BookUpdateOneRequiredWithoutLoansNestedInput
+  createdBy?: Prisma.EmployeeUpdateOneWithoutCreatedLoansNestedInput
+  returnedBy?: Prisma.EmployeeUpdateOneWithoutReturnedLoansNestedInput
 }
 
 export type LoanUncheckedUpdateWithoutUserInput = {
@@ -611,6 +949,8 @@ export type LoanUncheckedUpdateWithoutUserInput = {
   returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LoanUncheckedUpdateManyWithoutUserInput = {
@@ -621,6 +961,8 @@ export type LoanUncheckedUpdateManyWithoutUserInput = {
   returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LoanCreateManyBookInput = {
@@ -631,6 +973,8 @@ export type LoanCreateManyBookInput = {
   returnDate?: Date | string | null
   isReturned?: boolean
   isLate?: boolean
+  createdById?: string | null
+  returnedById?: string | null
 }
 
 export type LoanUpdateWithoutBookInput = {
@@ -641,6 +985,8 @@ export type LoanUpdateWithoutBookInput = {
   isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
   user?: Prisma.UserUpdateOneRequiredWithoutLoansNestedInput
+  createdBy?: Prisma.EmployeeUpdateOneWithoutCreatedLoansNestedInput
+  returnedBy?: Prisma.EmployeeUpdateOneWithoutReturnedLoansNestedInput
 }
 
 export type LoanUncheckedUpdateWithoutBookInput = {
@@ -651,6 +997,8 @@ export type LoanUncheckedUpdateWithoutBookInput = {
   returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LoanUncheckedUpdateManyWithoutBookInput = {
@@ -661,6 +1009,8 @@ export type LoanUncheckedUpdateManyWithoutBookInput = {
   returnDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isReturned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isLate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -674,8 +1024,12 @@ export type LoanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   returnDate?: boolean
   isReturned?: boolean
   isLate?: boolean
+  createdById?: boolean
+  returnedById?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Loan$createdByArgs<ExtArgs>
+  returnedBy?: boolean | Prisma.Loan$returnedByArgs<ExtArgs>
 }, ExtArgs["result"]["loan"]>
 
 export type LoanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -687,8 +1041,12 @@ export type LoanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   returnDate?: boolean
   isReturned?: boolean
   isLate?: boolean
+  createdById?: boolean
+  returnedById?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Loan$createdByArgs<ExtArgs>
+  returnedBy?: boolean | Prisma.Loan$returnedByArgs<ExtArgs>
 }, ExtArgs["result"]["loan"]>
 
 export type LoanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -700,8 +1058,12 @@ export type LoanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   returnDate?: boolean
   isReturned?: boolean
   isLate?: boolean
+  createdById?: boolean
+  returnedById?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Loan$createdByArgs<ExtArgs>
+  returnedBy?: boolean | Prisma.Loan$returnedByArgs<ExtArgs>
 }, ExtArgs["result"]["loan"]>
 
 export type LoanSelectScalar = {
@@ -713,20 +1075,28 @@ export type LoanSelectScalar = {
   returnDate?: boolean
   isReturned?: boolean
   isLate?: boolean
+  createdById?: boolean
+  returnedById?: boolean
 }
 
-export type LoanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bookId" | "createdAt" | "dueDate" | "returnDate" | "isReturned" | "isLate", ExtArgs["result"]["loan"]>
+export type LoanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bookId" | "createdAt" | "dueDate" | "returnDate" | "isReturned" | "isLate" | "createdById" | "returnedById", ExtArgs["result"]["loan"]>
 export type LoanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Loan$createdByArgs<ExtArgs>
+  returnedBy?: boolean | Prisma.Loan$returnedByArgs<ExtArgs>
 }
 export type LoanIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Loan$createdByArgs<ExtArgs>
+  returnedBy?: boolean | Prisma.Loan$returnedByArgs<ExtArgs>
 }
 export type LoanIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Loan$createdByArgs<ExtArgs>
+  returnedBy?: boolean | Prisma.Loan$returnedByArgs<ExtArgs>
 }
 
 export type $LoanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -734,6 +1104,8 @@ export type $LoanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     book: Prisma.$BookPayload<ExtArgs>
+    createdBy: Prisma.$EmployeePayload<ExtArgs> | null
+    returnedBy: Prisma.$EmployeePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -744,6 +1116,8 @@ export type $LoanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     returnDate: Date | null
     isReturned: boolean
     isLate: boolean
+    createdById: string | null
+    returnedById: string | null
   }, ExtArgs["result"]["loan"]>
   composites: {}
 }
@@ -1140,6 +1514,8 @@ export interface Prisma__LoanClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   book<T extends Prisma.BookDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookDefaultArgs<ExtArgs>>): Prisma.Prisma__BookClient<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.Loan$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Loan$createdByArgs<ExtArgs>>): Prisma.Prisma__EmployeeClient<runtime.Types.Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  returnedBy<T extends Prisma.Loan$returnedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Loan$returnedByArgs<ExtArgs>>): Prisma.Prisma__EmployeeClient<runtime.Types.Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1177,6 +1553,8 @@ export interface LoanFieldRefs {
   readonly returnDate: Prisma.FieldRef<"Loan", 'DateTime'>
   readonly isReturned: Prisma.FieldRef<"Loan", 'Boolean'>
   readonly isLate: Prisma.FieldRef<"Loan", 'Boolean'>
+  readonly createdById: Prisma.FieldRef<"Loan", 'String'>
+  readonly returnedById: Prisma.FieldRef<"Loan", 'String'>
 }
     
 
@@ -1575,6 +1953,44 @@ export type LoanDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Loans to delete.
    */
   limit?: number
+}
+
+/**
+ * Loan.createdBy
+ */
+export type Loan$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Employee
+   */
+  select?: Prisma.EmployeeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Employee
+   */
+  omit?: Prisma.EmployeeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmployeeInclude<ExtArgs> | null
+  where?: Prisma.EmployeeWhereInput
+}
+
+/**
+ * Loan.returnedBy
+ */
+export type Loan$returnedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Employee
+   */
+  select?: Prisma.EmployeeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Employee
+   */
+  omit?: Prisma.EmployeeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmployeeInclude<ExtArgs> | null
+  where?: Prisma.EmployeeWhereInput
 }
 
 /**

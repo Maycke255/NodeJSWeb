@@ -41,7 +41,7 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
     if (err instanceof Prisma.PrismaClientKnownRequestError) {
         // P2002: violou um @unique (ex: e-mail repetido).
         if (err.code === "P2002") {
-            res.status(409).json(fail("Email já cadastrado"));
+            res.status(409).json(fail("Rgistro já cadastrado"));
             return;
         }
 

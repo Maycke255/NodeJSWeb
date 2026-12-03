@@ -21,8 +21,10 @@ interface ErrorResponse {
 // Uma resposta é uma OU outra. Checando "success", o TS sabe qual das duas é.
 export type ApiResponse <T> = SuccessResponse <T> | ErrorResponse;
 
-// Usuário que pode sair da API: tudo do User, menos a senha
-export type PublicUser = Omit<User, "password">;
+// Leitor que pode sair da API. Igual ao User, porque o leitor não tem mais senha.
+// O nome PublicUser foi mantido para não mudar os imports dos outros arquivos.
+// ⚠️ O Employee TEM senha: o tipo público dele precisará de Omit<Employee, "password">.
+export type PublicUser = User;
 
 // Monta a resposta de sucesso. Ex: res.json(ok(user, "Usuario criado!"))
 export const ok = <T>(data?: T, message?: string): SuccessResponse<T>  => ({

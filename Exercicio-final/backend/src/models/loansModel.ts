@@ -14,9 +14,10 @@ class LoansModel {
         const loans = await prisma.loan.findMany({ orderBy: { dueDate: "asc" },  // prazo mais próximo primeiro
         // include = traz junto os dados das tabelas relacionadas (o "JOIN").
         // O select dentro escolhe só alguns campos de cada uma.
+        // ⚠️ Ao incluir createdBy/returnedBy, use select também: "createdBy: true" vaza o hash do funcionário.
         include: {
             book: { select: { title: true, author: true } },
-            user: { select: { name: true, email: true } }, // sem password: NUNCA use user: true aqui
+            user: { select: { name: true, email: true, phone: true } }, // phone: contato em caso de atraso
         }});
         // .map aplica o withLateStatus em cada empréstimo da lista
         return loans.map(withLateStatus);
@@ -24,11 +25,12 @@ class LoansModel {
 
     // GET BY ID: um empréstimo, com livro e usuário, ou 404.
     static async indexById (loanId: string) {
+        // Mesmo include do index: a resposta tem o mesmo formato nas duas rotas.
         const loan = await prisma.loan.findUnique({
             where: { id: loanId },
             include: {
             book: { select: { title: true, author: true } },
-            user: { select: { name: true, email: true } }, // sem password
+            user: { select: { name: true, email: true, phone: true } },
         }
         });
         if (!loan) throw new HttpError(404, "Emprestimo não encontrado!"); // null → 404

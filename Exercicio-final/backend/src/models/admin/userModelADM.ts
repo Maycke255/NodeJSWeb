@@ -4,19 +4,18 @@
 // lança um HttpError com throw, e ele sobe sozinho até o errorHandler.
 
 import { prisma } from "../../lib/prisma.js"; // conexão única com o banco (lib/prisma.ts)
-import bcrypt from "bcrypt"; // gera o hash da senha (nunca salve a senha pura)
 import { HttpError } from "../../errors/HttpError.js"; // erro com status HTTP (404, 409...)
 import { type CreateUserInput, type UpdateUserInput } from "../../schemas/userSchema.js"; // tipos gerados pelo Zod
-import type { PublicUser } from "../../types/apiResponse.js"; // User sem a senha
+import type { PublicUser } from "../../types/apiResponse.js"; // tipo do leitor que sai da API
 
 // Campos que podem sair da API. Usado no "select" do Prisma: só vem o que está aqui,
-// então a senha nunca é devolvida (e um campo novo no banco não vaza sem querer).
-const publicFields = { id: true, name: true, email: true, createdAt: true };
+// então um campo novo no banco não vaza sem querer. (O leitor não tem mais senha.)
+const publicFields = { id: true, name: true, email: true, phone: true, isActive: true, createdAt: true, updatedAt: true };
 
 class UsersModelADM {
     // CREATE: CRIAR USUARIO
     // static = chamo direto pela classe (UsersModelADM.create(...)), sem precisar de "new".
-    // Promise<PublicUser> = a função é async e, quando terminar, devolve um usuário sem senha.
+    // Promise<PublicUser> = a função é async e, quando terminar, devolve um leitor (PublicUser).
     static async create (data: CreateUserInput): Promise<PublicUser> {
             // ♻️ PADRÃO REUTILIZÁVEL: "esse valor já existe no banco?"
             // findUnique busca por um campo @id ou @unique e devolve o registro ou null.
@@ -31,13 +30,10 @@ class UsersModelADM {
             // O throw interrompe a função aqui; nada abaixo é executado.
             if (emailInUse) throw new HttpError(409, `O email "${data.email}" já esta cadastrado no sistema!`);
 
-            // Gera o hash da senha. O 10 é o "custo": quanto maior, mais seguro e mais lento.
-            const hashedPassword = await bcrypt.hash(data.password, 10);
-
-            // Cria o usuário. O spread (...data) copia name, email e password,
-            // e o "password: hashedPassword" logo depois substitui a senha pura pelo hash.
+            // Cria o leitor. O spread (...data) copia todos os campos validados pelo Zod.
+            // Sem hash: o leitor não faz login. Quem terá senha é o Employee.
             return await prisma.user.create({
-                data: { ...data, password: hashedPassword },
+                data: { ...data},
                 select: publicFields // devolve só os campos públicos
             });
     }
@@ -56,15 +52,6 @@ class UsersModelADM {
 
         // Repare no "!": se NÃO achou (é null), responde 404 Not Found.
         if (!userIdExist) throw new HttpError(404, `O usuario solicitado não existe!`);
-
-        // Só gera o hash se uma nova senha foi enviada.
-        // Cria um objeto novo com tudo o que veio + a senha trocada pelo hash.
-        if (data.password) {
-            data = {
-                ...data,
-                password: await bcrypt.hash(data.password, 10)
-            }
-        }
 
         // Atualiza só os campos que vieram em "data".
         // Se o novo e-mail já for de outra pessoa, o Prisma lança o erro P2002,

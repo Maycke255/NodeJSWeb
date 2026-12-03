@@ -13,15 +13,42 @@ datasource db {
   provider = "postgresql"
 }
 
+// enum: lista fechada de valores. O banco recusa qualquer cargo fora daqui.
+enum Role {
+  ADMIN // tudo + gerenciar funcionários
+  MANAGER // + livros, estoque e exclusões
+  RECEPTIONIST // leitores, empréstimos e devoluções
+}
+
+// FUNCIONÁRIO: quem opera o sistema. O único que faz login.
+model Employee {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String // sempre o hash do bcrypt, nunca a senha pura
+  role      Role     @default(RECEPTIONIST) // padrão = menor permissão
+  isActive  Boolean  @default(true) // false = não entra mais no sistema
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Campos virtuais (não viram coluna): o outro lado das relações do Loan.
+  createdLoans  Loan[] @relation("LoanCreatedBy")
+  returnedLoans Loan[] @relation("LoanReturnedBy")
+}
+
+// LEITOR: quem pega livros. Não faz login, por isso não tem password.
 model User {
   id        String   @id @default(uuid())
   name      String
   email     String   @unique
-  password  String
+  phone     String? // opcional
+  isActive  Boolean  @default(true) // false = não pega mais livros
   createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt // default: preencheu os leitores que já existiam
   loans     Loan[]
 }
 
+// LIVRO
 model Book {
   id                String   @id @default(uuid())
   title             String
@@ -30,19 +57,31 @@ model Book {
   createdAt         DateTime @default(now())
   loans             Loan[]
 
+  // O par título + autor não pode repetir (só o título pode)
   @@unique([title, author])
 }
 
+// EMPRÉSTIMO: liga um leitor a um livro. Nunca é apagado (histórico).
 model Loan {
   id         String    @id @default(uuid())
   userId     String
   bookId     String
   createdAt  DateTime  @default(now())
-  dueDate    DateTime
-  returnDate DateTime?
+  dueDate    DateTime // prazo para devolver
+  returnDate DateTime? // devolução real (null = ainda está com o leitor)
   isReturned Boolean   @default(false)
   isLate     Boolean   @default(false)
 
+  // fields = a FK deste model; references = o campo da outra tabela
   user User @relation(fields: [userId], references: [id])
   book Book @relation(fields: [bookId], references: [id])
+
+  // FKs dos funcionários. Opcionais: há empréstimos antigos e devoluções pendentes.
+  createdById  String?
+  returnedById String?
+
+  // Duas relações com a mesma tabela: o nome diz qual é qual.
+  // Restrict: o banco recusa apagar um funcionário ligado a empréstimos.
+  createdBy  Employee? @relation("LoanCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  returnedBy Employee? @relation("LoanReturnedBy", fields: [returnedById], references: [id], onDelete: Restrict)
 }
